@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif;
+  background: linear-gradient(180deg, #fef3c7 0%, #fce7f3 55%, #e0f2fe 100%);
+  background-attachment: fixed;
+  color: #312e81;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+}
+
+button {
+  font-family: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Big, always-visible keyboard focus ring for grown-ups using a keyboard */
+:focus-visible {
+  outline: 4px solid #7c3aed;
+  outline-offset: 3px;
+}
+
+/* "Reduce motion" setting turns off looping decorations */
+html[data-reduced='true'] .animate-floaty,
+html[data-reduced='true'] .animate-wiggle {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-wiggle {
+    animation: none !important;
+  }
+}
